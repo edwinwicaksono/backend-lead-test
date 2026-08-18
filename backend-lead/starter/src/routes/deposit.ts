@@ -2,9 +2,9 @@
 import { Router, Request, Response } from 'express';
 import { DepositService } from '../services/depositService';
 
-const router = Router();
+export const depositRouter = Router();
 
-router.post('/', async (req: Request, res: Response) => {
+depositRouter.post('/', async (req: Request, res: Response) => {
   try {
     const { memberId, amount, turnoverMultiplier } = req.body;
     const result = await DepositService.createDeposit(memberId, amount, turnoverMultiplier);
@@ -15,5 +15,3 @@ router.post('/', async (req: Request, res: Response) => {
     return res.status(500).json({ error: 'Server Error' });
   }
 });
-
-export default router;
