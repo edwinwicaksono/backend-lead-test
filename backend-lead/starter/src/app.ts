@@ -4,6 +4,7 @@ import { healthRouter } from './routes/health';
 import { membersRouter } from './routes/members';
 import { depositRouter } from './routes/deposit';
 import { pspRouter } from './routes/psp';
+import { wagerRouter } from './routes/wager';
 
 const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof ZodError) {
@@ -25,6 +26,8 @@ export function createApp() {
   app.use('/deposits', depositRouter);
   // payment service provider callback Route
   app.use('/psp', pspRouter);
+  // wager route
+  app.use('/psp', wagerRouter);
 
   app.use(errorHandler);
   return app;
