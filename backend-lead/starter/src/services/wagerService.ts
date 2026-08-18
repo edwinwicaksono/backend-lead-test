@@ -27,7 +27,7 @@ export class WagerService {
         accruedTurnover: dec(newAccruedTurnover).toFixed(4),
       }, { transaction: t });
       
-      const result = await WalletTx.create({
+      const {id} = await WalletTx.create({
         walletId: wallet.id,
         type: 'DEBIT',
         amount: wagerAmount.toFixed(4),
@@ -35,7 +35,7 @@ export class WagerService {
         description: 'Wager',
       }, { transaction: t });
 
-      return { result.id, balance: newBalance.toFixed(4) };
+      return { id, balance: newBalance.toFixed(4) };
     });
   }
 }

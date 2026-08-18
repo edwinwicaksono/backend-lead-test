@@ -1,4 +1,3 @@
-// src/services/deposit.service.ts
 import { Wallet, FundingTx } from '../db/models';
 import { dec } from '../lib/money';
 
@@ -18,7 +17,7 @@ export class DepositService {
       type: 'DEPOSIT',
       status: 'PENDING',
       amount: depositAmount.toFixed(4), 
-      turnoverMultiplier
+      turnoverMultiplier,
     });
 
     return { id: fundingTx.id, pspRef: fundingTx.pspRef, status: fundingTx.status };
